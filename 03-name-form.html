@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            font-size: 16px;
+            width: 140px;
+        }
+
+        button {
+            padding: 8px 20px;
+            background-color: #111827;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #greeting {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #fff3b0;
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Name Form</h2>
+
+    <form onsubmit="showGreeting(event)">
+        <label>First name:</label>
+        <input type="text" id="firstName" placeholder="First name" required>
+
+        <label>Last name:</label>
+        <input type="text" id="lastName" placeholder="Last name" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="greeting"></p>
+
+    <script>
+        function showGreeting(event) {
+            event.preventDefault();
+
+            let first = document.getElementById("firstName").value;
+            let last = document.getElementById("lastName").value;
+
+            document.getElementById("greeting").innerHTML =
+                "Hello, " + first + " " + last;
+        }
+    </script>
+
+</body>
+</html>

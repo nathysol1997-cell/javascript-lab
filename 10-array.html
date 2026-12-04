@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to an Array</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        input {
+            padding: 8px;
+            width: 100px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 9px 18px;
+            background-color: #111827;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Add to an Array</h2>
+
+    <input type="number" id="value" placeholder="Enter value">
+
+    <button onclick="addValue()">Add</button>
+
+    <button onclick="displayArray()">Display</button>
+
+    <div id="output"></div>
+
+    <script>
+        let numbers = [];
+
+        function addValue() {
+            let value = document.getElementById("value").value;
+
+            if (value === "") {
+                return;
+            }
+
+            numbers.push(Number(value));
+
+            document.getElementById("value").value = "";
+        }
+
+        function displayArray() {
+            let result = "";
+
+            for (let i = 0; i < numbers.length; i++) {
+                result += "Element " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>

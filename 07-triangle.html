@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Triangle</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        input {
+            width: 60px;
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #111827;
+            color: white;
+            padding: 9px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Star Triangle</h2>
+
+    <label>Rows:</label>
+    <input type="number" id="rows" min="1" max="50" value="4">
+
+    <button onclick="drawTriangle()">Draw</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        function drawTriangle() {
+            let rows = Number(document.getElementById("rows").value);
+            let triangle = "";
+
+            if (rows < 1 || rows > 50 || !Number.isInteger(rows)) {
+                document.getElementById("output").innerHTML =
+                    "Please enter a number from 1 to 50.";
+                return;
+            }
+
+            for (let i = 1; i <= rows; i++) {
+                for (let j = 1; j <= i; j++) {
+                    triangle += "*";
+                }
+
+                triangle += "\n";
+            }
+
+            document.getElementById("output").textContent = triangle;
+        }
+    </script>
+
+</body>
+</html>

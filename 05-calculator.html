@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f3f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            background-color: #111827;
+            padding: 20px;
+            border-radius: 25px;
+            width: 280px;
+        }
+
+        .display {
+            background-color: #1e293b;
+            color: white;
+            height: 90px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 10px;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #expression {
+            color: #94a3b8;
+            font-size: 15px;
+            min-height: 20px;
+        }
+
+        #result {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            height: 48px;
+            border: none;
+            border-radius: 10px;
+            background-color: #334155;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .operator {
+            background-color: #facc15;
+            color: #111827;
+        }
+
+        .clear {
+            background-color: #64748b;
+        }
+
+        .delete {
+            background-color: #64748b;
+        }
+
+        .equal {
+            background-color: #10b981;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <div class="display">
+            <div id="expression"></div>
+            <div id="result">0</div>
+        </div>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearAll()">C</button>
+            <button class="delete" onclick="deleteNumber()">⌫</button>
+            <button class="operator" onclick="chooseOperator('%')">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button class="zero" onclick="addNumber('0')">0</button>
+            <button onclick="addNumber('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+
+    </div>
+
+    <script>
+        let firstNumber = null;
+        let secondNumber = null;
+        let operator = null;
+        let currentInput = "0";
+        let waitingForSecond = false;
+
+        function updateDisplay() {
+            document.getElementById("result").innerHTML = currentInput;
+        }
+
+        function addNumber(number) {
+            if (currentInput === "Error") {
+                clearAll();
+            }
+
+            if (waitingForSecond) {
+                currentInput = "0";
+                waitingForSecond = false;
+            }
+
+            if (number === "." && currentInput.includes(".")) {
+                return;
+            }
+
+            if (number === "." && currentInput === "0") {
+                currentInput = "0.";
+            } else if (currentInput === "0" && number !== ".") {
+                currentInput = number;
+            } else {
+                currentInput += number;
+            }
+
+            updateDisplay();
+        }
+
+        function chooseOperator(selectedOperator) {
+            if (currentInput === "Error") {
+                return;
+            }
+
+            if (operator !== null && !waitingForSecond) {
+                calculate();
+            }
+
+            firstNumber = parseFloat(currentInput);
+            operator = selectedOperator;
+            waitingForSecond = true;
+
+            document.getElementById("expression").innerHTML =
+                firstNumber + " " + operator;
+
+        }
+
+        function calculate() {
+            if (operator === null || waitingForSecond) {
+                return;
+            }
+
+            secondNumber = parseFloat(currentInput);
+
+            let answer;
+
+            if (operator === "+") {
+                answer = firstNumber + secondNumber;
+            } else if (operator === "-") {
+                answer = firstNumber - secondNumber;
+            } else if (operator === "*") {
+                answer = firstNumber * secondNumber;
+            } else if (operator === "/") {
+                answer = secondNumber === 0 ? "Error" : firstNumber / secondNumber;
+            } else if (operator === "%") {
+                answer = secondNumber === 0 ? "Error" : firstNumber % secondNumber;
+            }
+
+            document.getElementById("expression").innerHTML =
+                firstNumber + " " + operator + " " + secondNumber + " =";
+
+            if (answer !== "Error") {
+                answer = parseFloat(answer.toPrecision(10));
+            }
+
+            currentInput = String(answer);
+            firstNumber = null;
+            secondNumber = null;
+            operator = null;
+            waitingForSecond = true;
+
+            updateDisplay();
+        }
+
+        function clearAll() {
+            firstNumber = null;
+            secondNumber = null;
+            operator = null;
+            currentInput = "0";
+            waitingForSecond = false;
+
+            document.getElementById("expression").innerHTML = "";
+            updateDisplay();
+        }
+
+        function deleteNumber() {
+            if (currentInput === "Error" || waitingForSecond) {
+                return;
+            }
+
+            currentInput = currentInput.slice(0, -1);
+
+            if (currentInput === "" || currentInput === "-") {
+                currentInput = "0";
+            }
+
+            updateDisplay();
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key >= "0" && event.key <= "9") {
+                addNumber(event.key);
+            } else if (event.key === ".") {
+                addNumber(".");
+            } else if (["+", "-", "*", "/", "%"].includes(event.key)) {
+                chooseOperator(event.key);
+            } else if (event.key === "Enter" || event.key === "=") {
+                calculate();
+            } else if (event.key === "Backspace") {
+                deleteNumber();
+            } else if (event.key === "Escape") {
+                clearAll();
+            }
+        });
+    </script>
+
+</body>
+</html>

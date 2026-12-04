@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #count {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="increaseCount()">Click me</button>
+
+    <p id="count">0</p>
+
+    <script>
+        let number = 0;
+
+        function increaseCount() {
+            number++;
+
+            let paragraph = document.getElementById("count");
+
+            paragraph.innerHTML = number;
+            paragraph.style.fontSize = (20 + number * 5) + "px";
+        }
+    </script>
+
+</body>
+</html>

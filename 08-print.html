@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        button {
+            background-color: #111827;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #374151;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Some text to print ...</h2>
+
+    <p>
+        Welcome to my webpage. This is a simple example of printing
+        the contents of the current window using JavaScript.
+    </p>
+
+    <button onclick="printPage()">Print this page</button>
+
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+
+</body>
+</html>

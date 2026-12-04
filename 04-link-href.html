@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read a Link</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        a {
+            color: #3975c6;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 8px 18px;
+            background-color: #111827;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #fff3b0;
+            border-radius: 7px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="https://act.edu.et/" id="myLink">ACT - American College of Technology</a>
+
+    <button onclick="showHref()">Show href</button>
+
+    <p id="result"></p>
+
+    <script>
+        function showHref() {
+            let link = document.getElementById("myLink");
+
+            let address = link.href;
+
+            document.getElementById("result").innerHTML = address;
+        }
+    </script>
+
+</body>
+</html>

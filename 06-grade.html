@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #111827;
+            color: white;
+        }
+
+        .form-area {
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            padding: 15px;
+            display: inline-block;
+        }
+
+        input {
+            width: 65px;
+            padding: 7px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: #111827;
+            color: white;
+            padding: 9px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        #result {
+            background-color: #fff3b0;
+            padding: 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Grade Calculator</h2>
+
+    <table>
+        <tr>
+            <th>Mark</th>
+            <th>90–100</th>
+            <th>80–89</th>
+            <th>70–79</th>
+            <th>60–69</th>
+            <th>Below 60</th>
+        </tr>
+
+        <tr>
+            <td><b>Grade</b></td>
+            <td>A</td>
+            <td>B</td>
+            <td>C</td>
+            <td>D</td>
+            <td>F</td>
+        </tr>
+    </table>
+
+    <div class="form-area">
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Name">
+
+        <label>Mark:</label>
+        <input type="number" id="mark" placeholder="Mark">
+
+        <button onclick="getGrade()">Get grade</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function getGrade() {
+            let name = document.getElementById("name").value;
+            let mark = document.getElementById("mark").value;
+
+            let result = document.getElementById("result");
+
+            if (name.trim() === "" || mark === "") {
+                result.innerHTML = "Please enter name and mark.";
+                return;
+            }
+
+            mark = Number(mark);
+
+            if (mark < 0 || mark > 100) {
+                result.innerHTML = "Mark must be between 0 and 100.";
+            } else {
+                let grade;
+
+                if (mark >= 90) {
+                    grade = "A";
+                } else if (mark >= 80) {
+                    grade = "B";
+                } else if (mark >= 70) {
+                    grade = "C";
+                } else if (mark >= 60) {
+                    grade = "D";
+                } else {
+                    grade = "F";
+                }
+
+                result.innerHTML = name + ": " + mark + " → " + grade;
+            }
+        }
+    </script>
+
+</body>
+</html>
